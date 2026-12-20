@@ -20,7 +20,7 @@ for (const packagePath of packages) {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(folder, "package.json"), "utf8")
   );
-  if (manifest.version !== "11.0.4") {
+  if (manifest.version !== "11.0.19") {
     throw new Error(
       "Review minimatch export compatibility before changing its pinned version."
     );
