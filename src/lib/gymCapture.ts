@@ -97,12 +97,12 @@ export async function sampleGymVideo(
   const video = document.createElement("video");
   video.muted = true;
   video.playsInline = true;
-  video.preload = "metadata";
+  video.preload = "auto";
   try {
-    // Register before assigning src: cached metadata may arrive immediately.
-    const metadataReady = waitForMediaEvent(video, "loadedmetadata");
+    // WebKit can finish the first seek before it has decoded a drawable frame.
+    const frameReady = waitForMediaEvent(video, "loadeddata");
     video.src = url;
-    await metadataReady;
+    await frameReady;
     if (!Number.isFinite(video.duration) || video.duration <= 0) {
       throw new Error("video_duration_unavailable");
     }

@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
+import { webkit } from "@playwright/test";
+import { build } from "esbuild";
 
 import {
   FRIDGE_ANALYSIS_PROMPT,
@@ -134,12 +136,41 @@ async function analyzeMeal(image) {
   return result;
 }
 
-const paths = parseArgs(process.argv.slice(2));
+// Run the same client-side JPEG preparation as MealPhoto before any paid
+// requests. A raw camera upload can exceed the callable's payload limit.
+async function preparePhotos(paths) {
+  const bundle = await build({
+    entryPoints: ["src/lib/gymCapture.ts"],
+    bundle: true,
+    format: "iife",
+    globalName: "capture",
+    write: false,
+  });
+  const browser = await webkit.launch();
+  try {
+    const page = await browser.newPage();
+    await page.addScriptTag({ content: bundle.outputFiles[0].text });
+    const photos = {};
+    for (const key of ["meal", "fridge", "gym"]) {
+      photos[key] = await page.evaluate(async (url) => {
+        const blob = await (await fetch(url)).blob();
+        return window.capture.prepareGymPhoto(
+          new File([blob], "sample", { type: blob.type })
+        );
+      }, imageDataUrl(paths[key]));
+    }
+    return photos;
+  } finally {
+    await browser.close();
+  }
+}
+
+const photos = await preparePhotos(parseArgs(process.argv.slice(2)));
 const startedAt = Date.now();
 const [meal, fridge, gym] = await Promise.all([
-  analyzeMeal(imageDataUrl(paths.meal)),
-  analyzeFridge(imageDataUrl(paths.fridge)),
-  analyzeGym(imageDataUrl(paths.gym)),
+  analyzeMeal(photos.meal),
+  analyzeFridge(photos.fridge),
+  analyzeGym(photos.gym),
 ]);
 
 console.log(

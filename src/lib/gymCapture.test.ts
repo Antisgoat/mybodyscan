@@ -1,9 +1,49 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { waitForMediaEvent } from "./gymCapture";
+import { sampleGymVideo, waitForMediaEvent } from "./gymCapture";
 
 afterEach(() => vi.useRealTimers());
 
 describe("gym video processing waits", () => {
+  it("does not seek or draw until the first frame is decoded", async () => {
+    const drawImage = vi.fn();
+    const video = Object.assign(new EventTarget(), {
+      duration: 3,
+      videoWidth: 320,
+      videoHeight: 240,
+      currentTime: 0,
+      removeAttribute: vi.fn(),
+      load: vi.fn(),
+    });
+    vi.stubGlobal("document", {
+      createElement: (name: string) =>
+        name === "video"
+          ? video
+          : {
+              getContext: () => ({ drawImage }),
+              toDataURL: () => "data:image/jpeg;base64,test",
+            },
+    });
+    vi.stubGlobal("URL", {
+      createObjectURL: () => "blob:test",
+      revokeObjectURL: vi.fn(),
+    });
+    try {
+      const frames = sampleGymVideo({ type: "video/mp4" } as File, 2);
+      video.dispatchEvent(new Event("loadedmetadata"));
+      await Promise.resolve();
+      expect(video.currentTime).toBe(0);
+      expect(drawImage).not.toHaveBeenCalled();
+      video.dispatchEvent(new Event("loadeddata"));
+      for (let i = 0; i < 2; i++) {
+        await vi.waitFor(() => expect(video.currentTime).toBeGreaterThan(i));
+        video.dispatchEvent(new Event("seeked"));
+      }
+      expect(await frames).toHaveLength(2);
+      expect(drawImage).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("resolves when metadata or a seek finishes and clears its timeout", async () => {
     vi.useFakeTimers();
     const target = new EventTarget();
