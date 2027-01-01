@@ -285,8 +285,8 @@ export default function FridgeMeals() {
               >
                 I agree to securely process my selected photos, confirmed
                 ingredients, and dietary preferences (including saved allergies)
-                to provide this feature. Photos are not saved to my MyBodyScan
-                account. A specialized processing provider may temporarily
+                with OpenAI, a third-party AI provider, for recipe ideas. Photos are not saved to my MyBodyScan
+                account. OpenAI may temporarily
                 handle them.{" "}
                 <Link to="/privacy" className="underline">
                   Privacy details

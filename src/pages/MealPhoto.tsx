@@ -219,8 +219,8 @@ export default function MealPhoto() {
             className="mt-1 h-4 w-4 shrink-0"
           />
           <span>
-            I agree to securely process this meal photo. MyBodyScan does not
-            save the photo in my diary; a specialized processing provider may
+            I agree to securely process this meal photo and any food hint with OpenAI for a nutrition estimate. MyBodyScan does not
+            save the photo in my diary. OpenAI, a third-party AI provider, may
             temporarily handle it and its retention policies apply.{" "}
             <Link to="/legal/privacy" className="underline">
               Privacy details

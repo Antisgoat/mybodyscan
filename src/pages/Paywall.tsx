@@ -355,10 +355,26 @@ export default function PaywallPage() {
                 <CardHeader className="pb-2">
                   <CardTitle className="flex items-center justify-between text-base">
                     <span>{title}</span>
-                    <span className="text-sm font-semibold">{price}</span>
+                    <span className="text-base font-semibold">
+                      {price}
+                      {productKind === "monthly"
+                        ? " / month"
+                        : productKind === "yearly"
+                          ? " / year"
+                          : ""}
+                    </span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
+                  {subscription && price && (
+                    <p className="text-sm">
+                      Pro includes scan credits, coaching and workout planning.
+                      Renews automatically every{" "}
+                      {productKind === "monthly" ? "month" : "year"} at {price}{" "}
+                      until canceled. Manage or cancel in your app store
+                      subscription settings.
+                    </p>
+                  )}
                   {description ? (
                     <p className="text-sm text-muted-foreground">
                       {description}
@@ -366,7 +382,9 @@ export default function PaywallPage() {
                   ) : null}
                   <Button
                     className="w-full"
-                    disabled={busy !== null || (entitled && subscription)}
+                    disabled={
+                      !price || busy !== null || (entitled && subscription)
+                    }
                     onClick={() => void onBuy(pkg)}
                   >
                     {entitled && subscription
@@ -392,6 +410,24 @@ export default function PaywallPage() {
         >
           {busy === "restore" ? "Restoring…" : "Restore Purchases"}
         </Button>
+        <div className="flex flex-wrap justify-center gap-5 text-sm">
+          <a
+            className="underline"
+            href="https://mybodyscanapp.com/legal/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Terms of Use
+          </a>
+          <a
+            className="underline"
+            href="https://mybodyscanapp.com/legal/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Policy
+          </a>
+        </div>
 
         <Button
           type="button"

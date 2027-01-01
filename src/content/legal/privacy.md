@@ -2,7 +2,7 @@
 
 **Effective date: July 27, 2026**
 
-Last updated: November 2, 2026 (private scan history, deletion recovery, and marketing permission).
+Last updated: January 1, 2027 (third-party AI processing).
 
 MyBodyScan is operated by ADLR Labs ("MyBodyScan," "we," "us," or "our"). This Privacy Policy explains what information we collect, why we use it, how it is shared, and the choices available to you.
 
@@ -41,6 +41,8 @@ The optional kitchen meal helper asks for permission before sending selected pho
 The optional member meal-photo estimator asks for permission before sending a selected meal photo to a specialized third-party processing provider. MyBodyScan processes that photo to return an approximate meal description and nutrient totals, without saving the photo to your account or diary. Only the meal entry you confirm is saved to your diary. Provider security and abuse-monitoring retention may still apply. Photos cannot establish exact portions, hidden ingredients, allergens, or food safety. Review and correct estimates before logging; weighing food and checking nutrition labels is recommended. Avoid including people, documents, or other private information in meal photos. We retain usage-limit events and technical request identifiers to prevent abuse and account for service usage, without placing photos or meal descriptions in those usage records.
 
 ## Sharing and Service Providers
+
+When you allow an optional feature, MyBodyScan sends the relevant inputs to OpenAI, a third-party AI provider: body photos and measurements for estimates, a front photo and goal for previews, gym photos or video frames for equipment, meal or kitchen images and food details for nutrition, and messages, preferences or training feedback for coaching and workout plans. Provider security and abuse-monitoring retention may apply. Decline to skip that feature. Reload or close the app to reset temporary permissions.
 
 We do not sell personal information. We disclose information only as needed to:
 

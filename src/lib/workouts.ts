@@ -1,3 +1,4 @@
+import { allowAnalysis } from "@/lib/analysisPermission";
 import { db } from "./firebase";
 import { getCachedUser } from "@/auth/mbs-auth";
 import {
@@ -289,6 +290,7 @@ export async function generateWorkoutPlan(
     track("demo_block", { action: "workout_generate" });
     throw new Error("demo-blocked");
   }
+  if (!allowAnalysis(getCachedUser()?.uid, "training")) throw new Error("Workout generation canceled. No data shared.");
   try {
     const response = await callFn<{ planId?: string; days?: WorkoutDay[] }>(
       "/generateWorkoutPlan",

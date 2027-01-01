@@ -1,3 +1,4 @@
+import { allowAnalysis } from "@/lib/analysisPermission";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import {
@@ -760,6 +761,7 @@ export default function CoachChatPage() {
       return;
     }
 
+    if (!allowAnalysis(uid, "coach")) return;
     setPending(true);
     setCoachError(null);
     try {
@@ -946,6 +948,7 @@ export default function CoachChatPage() {
       });
       return;
     }
+    if (!allowAnalysis(uid, "training")) return;
     setRegenerating(true);
     try {
       await call("generatePlan", {});

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.useFakeTimers();
+vi.mock("@/lib/analysisPermission", () => ({ allowAnalysis: () => true }));
 
 const fnJsonMock = vi.fn();
 

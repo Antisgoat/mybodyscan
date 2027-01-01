@@ -331,7 +331,7 @@ export default function TransformationPreviewPage() {
                         className="text-xs font-normal leading-5 text-cyan-50/90"
                       >
                         I consent to resend my front scan photo and saved goal
-                        to create the updated private preview.
+                        to OpenAI, a third-party AI provider, to create the updated private preview.
                       </Label>
                     </div>
                     <Button
@@ -474,7 +474,7 @@ export default function TransformationPreviewPage() {
                           className="text-xs font-normal leading-relaxed text-zinc-300"
                         >
                           I consent to MyBodyScan sending my front scan photo
-                          and selected goal to its contracted image-processing
+                          and selected goal to OpenAI, a third-party AI
                           provider to create this one-time image. I understand
                           it is computer-generated, can be inaccurate, and is
                           not a prediction.

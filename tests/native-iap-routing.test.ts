@@ -13,6 +13,17 @@ function routeBlock(path: string, nextPath: string): string {
 }
 
 describe("native in-app purchase routing", () => {
+  it("shows the renewal period and direct legal links, and requires a store price", () => {
+    const paywall = fs.readFileSync("src/pages/Paywall.tsx", "utf8");
+    expect(paywall).toContain("Renews automatically");
+    expect(paywall).toContain(" / month");
+    expect(paywall).toContain(" / year");
+    expect(paywall).toMatch(/disabled=\{\s*!price/);
+    expect(paywall).toContain("Restore Purchases");
+    for (const page of ["privacy", "terms"]) {
+      expect(paywall).toContain(`https://mybodyscanapp.com/legal/${page}`);
+    }
+  });
   it("sends native plan links to the RevenueCat paywall", () => {
     const plansRoute = routeBlock("/plans", "/paywall");
     expect(plansRoute).toContain('<Navigate to="/paywall" replace />');

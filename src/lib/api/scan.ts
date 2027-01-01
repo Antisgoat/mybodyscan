@@ -1,3 +1,4 @@
+import { allowAnalysis } from "@/lib/analysisPermission";
 /**
  * Pipeline map — Client scan API bridge:
  * - Starts scan sessions (`startScanSessionClient`) so Firestore creates a pending doc + storage paths.
@@ -594,6 +595,7 @@ export async function startScanSessionClient(
       ok: false,
       error: { message: "Please sign in before starting a scan." },
     };
+  if (!allowAnalysis(user.uid, "scan")) return { ok: false, error: { message: "Scan canceled. No photos sent." } };
   try {
     const data = await apiFetch<StartScanResponse>(startUrl(), {
       method: "POST",
@@ -789,6 +791,7 @@ export async function submitScanClient(
       ok: false,
       error: { message: "Please sign in before submitting a scan." },
     };
+  if (!allowAnalysis(user.uid, "scan")) return { ok: false, error: { message: "Scan analysis canceled." } };
   const poses: Array<keyof StartScanResponse["storagePaths"]> = [
     "front",
     "back",
@@ -1109,6 +1112,7 @@ export async function retryScanProcessingClient(
       error: { message: "Please sign in before retrying processing." },
     };
   }
+  if (!allowAnalysis(user.uid, "scan")) return { ok: false, error: { message: "Scan analysis canceled." } };
   const trimmed = scanId.trim();
   if (!trimmed) return { ok: false, error: { message: "Missing scan id." } };
   try {
