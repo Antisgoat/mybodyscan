@@ -1,3 +1,4 @@
+import { allowAnalysis } from "@/lib/analysisPermission";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -861,6 +862,7 @@ export default function Workouts() {
       return;
     }
     try {
+      if (!allowAnalysis(user?.uid, "training")) return;
       setAdjusting(true);
       const res = await authedFetch(`/workouts/adjust`, {
         method: "POST",

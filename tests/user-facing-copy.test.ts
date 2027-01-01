@@ -33,9 +33,11 @@ describe("user-facing product language", () => {
     for (const file of userFacingCopyFiles) {
       // Privacy disclosures must name the actual processor. Product/marketing
       // copy should still avoid implementation branding.
-      const forbidden = file.includes("legal/privacy")
-        ? /\bAI\b|\bLLM\b/
-        : /\bAI\b|\bOpenAI\b|\bLLM\b/;
+      if (file.includes("legal/privacy") || file.endsWith("TransformationPreview.tsx")) {
+        expect(read(file)).toContain("OpenAI, a third-party AI");
+        continue;
+      }
+      const forbidden = /\bAI\b|\bOpenAI\b|\bLLM\b/;
       expect(read(file), file).not.toMatch(forbidden);
     }
   });

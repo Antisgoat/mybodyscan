@@ -19,7 +19,20 @@ function hasAcceptedPolicies(): boolean {
   }
 }
 
-export default function PolicyGate(_props: { children?: React.ReactNode }) {
+const publicPaths = new Set([
+  "/privacy",
+  "/terms",
+  "/support",
+  "/help",
+  "/medical",
+  "/disclaimer",
+  "/legal/privacy",
+  "/legal/terms",
+  "/legal/disclaimer",
+  "/legal/refund",
+]);
+
+export default function PolicyGate({ pathname = "/" }: { pathname?: string }) {
   const { user } = useAuthUser();
   const [accepted, setAccepted] = useState(hasAcceptedPolicies);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -62,7 +75,8 @@ export default function PolicyGate(_props: { children?: React.ReactNode }) {
     setAccepted(true);
   }
 
-  if (accepted) return null;
+  if (accepted || publicPaths.has(pathname.toLowerCase().replace(/\/+$/, "")))
+    return null;
 
   return (
     <div
@@ -159,6 +173,8 @@ const wrap: React.CSSProperties = {
 const card: React.CSSProperties = {
   width: "92%",
   maxWidth: 540,
+  maxHeight: "85dvh",
+  overflowY: "auto",
   background: "white",
   borderRadius: 12,
   border: "1px solid #eee",

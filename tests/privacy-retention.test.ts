@@ -11,6 +11,7 @@ it.each(["src/content/legal/privacy.md", "public/legal/privacy.html"])(
     expect(content).toContain(
       "We do not restore deleted-account photos into normal use"
     );
-    expect(content).toContain("November 2, 2026");
+    expect(content).toContain("January 1, 2027");
+    expect(content).toContain("OpenAI, a third-party AI provider");
   }
 );

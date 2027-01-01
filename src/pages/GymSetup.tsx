@@ -1,3 +1,4 @@
+import { allowAnalysis } from "@/lib/analysisPermission";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { doc, getDoc, serverTimestamp } from "firebase/firestore";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -205,6 +206,7 @@ export default function GymSetup() {
     kind: "photo" | "video",
     label: string
   ) => {
+    if (!allowAnalysis(user?.uid, "gym")) return;
     setAnalyzing(true);
     setAnalysis(null);
     setMediaKind(kind);

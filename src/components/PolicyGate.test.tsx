@@ -9,6 +9,22 @@ describe("PolicyGate", () => {
     window.localStorage.clear();
   });
 
+  it.each([
+    "/privacy",
+    "/terms",
+    "/legal/disclaimer",
+    "/support",
+    "/legal/privacy",
+    "/legal/terms",
+  ])("allows reading %s without accepting", (pathname) => {
+    const view = render(<PolicyGate pathname={pathname} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(localStorage.getItem("mbs_policy_ok_v3")).toBeNull();
+    view.rerender(<PolicyGate pathname="/scan" />);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    view.unmount();
+  });
+
   it("requires explicit acceptance of every policy", async () => {
     render(<PolicyGate />);
 

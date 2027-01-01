@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect, lazy, Suspense, useRef } from "react";
 import type { ReactNode } from "react";
 import { CrashBanner } from "@/components/CrashBanner";
@@ -213,7 +213,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
     <ErrorBoundary>
       <GlobalA11yStyles />
       <SkipLink />
-      <PolicyGate />
+
       {/* Remount member screens when identity changes so local component state
           cannot briefly show the previous member's private report or photos. */}
       <QueryClientProvider key={user?.uid ?? "signed-out"} client={queryClient}>
@@ -226,6 +226,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
             <Sonner />
             <NetBanner />
             <BrowserRouter>
+              <RoutePolicyGate />
               <ScrollToTop />
               <DemoModeProvider>
                 <DemoWireup />
@@ -238,6 +239,10 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
     </ErrorBoundary>
   );
 };
+
+function RoutePolicyGate() {
+  return <PolicyGate pathname={useLocation().pathname} />;
+}
 
 const App = () => (
   <AppProviders>
