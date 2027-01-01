@@ -25,7 +25,14 @@ for (const packagePath of packages) {
       "Review minimatch export compatibility before changing its pinned version."
     );
   }
-  const entry = path.join(folder, manifest.main);
+  // Node 22 resolves module-sync before require. Keep ESM imports unchanged
+  // while routing legacy require() callers through the callable CJS adapter.
+  const exportsMap = manifest.exports["."];
+  if (exportsMap["module-sync"]) {
+    delete exportsMap["module-sync"];
+    fs.writeFileSync(path.join(folder, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
+  }
+  const entry = path.join(folder, exportsMap.require.default);
   const original = fs.readFileSync(entry, "utf8");
   if (!original.includes(marker)) {
     fs.writeFileSync(
