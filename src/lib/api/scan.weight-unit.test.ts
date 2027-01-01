@@ -2,6 +2,8 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { submitScanClient } from "@/lib/api/scan";
+
+vi.mock("@/lib/analysisPermission", () => ({ allowAnalysis: () => true }));
 import { weightLbToKg } from "@/lib/units";
 
 const fetchMock = vi.fn();

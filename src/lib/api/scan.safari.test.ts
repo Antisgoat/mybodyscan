@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { submitScanClient } from "@/lib/api/scan";
 
+vi.mock("@/lib/analysisPermission", () => ({ allowAnalysis: () => true }));
+
 const apiFetchMock = vi.fn();
 const fetchMock = vi.fn();
 const platform = vi.hoisted(() => ({ native: false }));
